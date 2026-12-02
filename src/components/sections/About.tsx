@@ -5,7 +5,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { MotionFade } from "@/components/ui/MotionFade";
 
 export function About() {
-  const content = siteContent.about;
+  const content = siteContent.about; 
 
   return (
     <section
