@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { enquirySchema } from "@/lib/enquiry-schema";
+import { appendEnquiryToGoogleSheet } from "@/lib/google-sheets";
 
 export async function POST(req: NextRequest) {
   try {
@@ -52,7 +53,21 @@ export async function POST(req: NextRequest) {
       messageLength: data.message.length,
     });
 
-    // 4. Extensibility hooks:
+    // 4. Google Sheets integration (via Apps Script Web App webhook)
+    const sheetResult = await appendEnquiryToGoogleSheet(data);
+    if (!sheetResult.sent && !sheetResult.skipped) {
+      console.error("[ADF Google Sheets Error]", sheetResult.error);
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Unable to save your enquiry right now. Please try again shortly.",
+        },
+        { status: 502 }
+      );
+    }
+
+    // 5. Optional extensibility hooks:
     // When environment variables are provided (e.g. RESEND_API_KEY or SUPABASE_URL),
     // dispatch to external service without modifying component code:
     const resendKey = process.env.RESEND_API_KEY;

@@ -505,6 +505,13 @@ export function Contact({
                         →
                       </span>
                     </button>
+
+                    {submitStatus === "success" && (
+                      <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink font-semibold inline-flex items-center gap-2">
+                        <span className="w-2 h-2 bg-accent inline-block" aria-hidden="true" />
+                        {content.form.successHeading}
+                      </span>
+                    )}
                   </div>
                   <p className="font-mono text-xs text-muted mt-3">
                     Strict confidentiality maintained. We do not share partner details.
